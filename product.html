@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Карточка товара — фильтры фасовки и цвета</title>
+  <meta name="description" content="Интерактивная карточка товара: фото, описание, фильтры фасовки и цвета, динамическая таблица вариантов." />
+
+  <!-- CSS: использует твой путь -->
+  <link rel="stylesheet" href="static/css/product.css" />
+</head>
+<body>
+  <!-- Хедер -->
+  <header>
+    <div class="brand">
+      <img src="static/img/logo/Logo.svg" alt="MixКраски логотип">
+    </div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="">Каталог</a>
+      <a href="" class="active">Все товары</a>
+    </nav>
+  </header>
+
+  <!-- Основной блок: слева фото, справа описание -->
+  <main class="product-hero">
+    <div class="product-content">
+      <!-- Левая колонка: изображения -->
+      <div class="product-image-section">
+        <div class="product-image-container" id="mainImageContainer">
+          <img src="static/img/items/1/2.jpg" alt="Краска Dulux Professional Bindo 7" id="mainImage">
+        </div>
+        <div class="product-thumbnails" aria-label="Миниатюры изображений">
+          <button class="thumbnail active" type="button" data-image="static/img/items/1/2.jpg" aria-label="Основное изображение">
+            <img src="static/img/items/1/2.jpg" alt="Основное изображение">
+          </button>
+          <button class="thumbnail" type="button" data-image="static/img/items/1/2.png" aria-label="Изображение 2">
+            <img src="static/img/items/1/2.png" alt="Изображение 2">
+          </button>
+        </div>
+      </div>
+
+      <!-- Правая колонка: текст и ключевая информация -->
+      <div class="product-info">
+        <div class="product-category">Краски</div>
+        <h1 class="product-title">Dulux Professional Bindo 7</h1>
+        <p class="product-description">
+          Экстрапрочная матовая водно‑дисперсионная краска для стен и потолков в помещениях с высокой нагрузкой. Подходит для гостиных, коридоров, офисов, детских и медицинских учреждений.
+        </p>
+          <div class="product-application">
+        <h3>Область применения</h3>
+        <ul class="application-list">
+          <li>Гостиные и спальни</li>
+          <li>Коридоры и прихожие</li>
+          <li>Офисы и рабочие помещения</li>
+          <li>Детские сады</li>
+          <li>Школы и учебные заведения</li>
+          <li>Медицинские учреждения</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Фильтры: фасовки (чекбоксы), затем цвета (чекбоксы) -->
+  <section class="product-details" aria-labelledby="filters-title">
+    <h2 id="filters-title" class="section-title">Выбор фасовки и цвета</h2>
+
+    <!-- Фильтр фасовки -->
+    <form id="filtersForm" class="filters" autocomplete="off">
+      <fieldset class="filter-group" aria-labelledby="size-filter-title">
+        <legend id="size-filter-title">Фасовка</legend>
+        <div class="filters-grid">
+          <!-- value совпадает с данными в таблице -->
+          <label class="filter-chip">
+            <input type="checkbox" name="size" value="0.75 л">
+            <span>0.75 л</span>
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" name="size" value="2.5 л">
+            <span>2.5 л</span>
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" name="size" value="5 л">
+            <span>5 л</span>
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" name="size" value="9 л">
+            <span>9 л</span>
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" name="size" value="10 л">
+            <span>10 л</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Фильтр цвета -->
+      <fieldset class="filter-group" aria-labelledby="color-filter-title">
+        <legend id="color-filter-title">Цвет</legend>
+        <div class="filters-grid">
+          <label class="filter-chip">
+            <input type="checkbox" name="color" value="Белый (BW)">
+            <span>Белый (BW)</span>
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" name="color" value="RAL 9003">
+            <span>RAL 9003</span>
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" name="color" value="RAL 9005">
+            <span>RAL 9005</span>
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" name="color" value="RAL 7016">
+            <span>RAL 7016</span>
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" name="color" value="RAL 7042">
+            <span>RAL 7042</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Кнопки управления -->
+      <div class="filters-actions">
+        <button type="button" id="resetFilters" class="cta">Сбросить фильтры</button>
+        <div class="filters-count" aria-live="polite">
+          Найдено вариантов: <strong id="resultsCount">0</strong>
+        </div>
+      </div>
+    </form>
+
+    <!-- Динамическая таблица -->
+    <div class="product-specs">
+      <h3>Доступные варианты</h3>
+      <div class="table-wrapper">
+        <table id="variantsTable" class="variants-table">
+          <thead>
+            <tr>
+              <th scope="col">Фасовка</th>
+              <th scope="col">Цвет</th>
+              <th scope="col">Расход (м²/л)</th>
+              <th scope="col">Цена</th>
+              <th scope="col">Наличие</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- JS будет наполнять строки -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="product-technical">
+      <h3>Технические данные</h3>
+      <div class="technical-grid">
+        <div class="technical-item">
+          <div class="technical-name">Срок службы</div>
+          <div class="technical-value">не менее 15 лет</div>
+        </div>
+        <div class="technical-item">
+          <div class="technical-name">Мин. время сушки</div>
+          <div class="technical-value">1 час между слоями</div>
+        </div>
+        <div class="technical-item">
+          <div class="technical-name">Хранение</div>
+          <div class="technical-value">4 года при +5°C до +30°C</div>
+        </div>
+        <div class="technical-item">
+          <div class="technical-name">Система колеровки</div>
+          <div class="technical-value">Acomix</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно для изображений -->
+  <div id="imageModal" class="modal" aria-hidden="true">
+    <button class="close" type="button" aria-label="Закрыть">&times;</button>
+    <button class="nav-arrow prev" type="button" aria-label="Предыдущее изображение">&#10094;</button>
+    <button class="nav-arrow next" type="button" aria-label="Следующее изображение">&#10095;</button>
+    <img class="modal-content" id="modalImage" alt="Просмотр изображения в полном размере">
+  </div>
+
+  <!-- Футер -->
+  <footer>
+    <p>© 2025 MixКраски — Каталог лакокрасочных материалов</p>
+    <p style="margin-top: 8px; font-size: 14px;">Все права защищены</p>
+  </footer>
+
+  <!-- JS в отдельных файлах -->
+  <script src="static/js/product-filters.js" defer></script>
+</body>
+</html>

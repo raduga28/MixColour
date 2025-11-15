@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MixКраски — Каталог</title>
+  <meta name="description" content="Каталог лакокрасочных материалов и инструментов — MixКраски" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #1A1D21;
+      --secondary: #2A2A2A;
+      --accent: #B0F13B;
+      --accent-hover: #C5F56F;
+      --text: #2A2A2A;
+      --text-light: #666;
+      --background: #F8F9FA;
+      --surface: #FFFFFF;
+      --border: #E5E7EB;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
+      --radius: 24px;
+      --radius-medium: 16px;
+      --radius-small: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #eef2f7 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 32px;
+      background-color: #1B1B1B;
+      box-shadow: var(--shadow);
+      top: 0;
+      z-index: 100;
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+    }
+
+    .brand img {
+      height: 48px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 12px 20px;
+      border-radius: var(--radius-medium);
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--text);
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      padding: 100px 20px;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+      border-top-left-radius: var(--radius);
+      border-top-right-radius: var(--radius);
+      top: 15px;
+      background-image: url(static/img/index/background/closeup-house-painting-renovation.jpg);
+      background-size: cover;
+      background-position: center;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin: 0 0 20px;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: var(--text-light);
+      margin: 0 auto 30px;
+      font-size: 18px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border-radius: var(--radius-medium);
+      padding: 12px 20px;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(176, 241, 59, 0.3);
+    }
+
+    .search-box input {
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      flex: 1;
+      padding: 12px 0;
+      color: var(--text);
+    }
+
+    .search-box button {
+      background: var(--accent);
+      border: 0;
+      padding: 12px 24px;
+      border-radius: var(--radius-small);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.3s ease;
+      font-size: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-main {
+      padding: 18px 36px;
+      border-radius: var(--radius-medium);
+      background: var(--accent);
+      color: var(--text);
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 24px;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .categories {
+      max-width: 1300px;
+      margin: 100px auto;
+      padding: 0 20px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .category-card {
+      background: var(--surface);
+      border-radius: var(--radius-medium);
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: linear-gradient(135deg, var(--accent) 0%, #d4f88c 100%);
+      transition: all 0.4s ease;
+      z-index: 0;
+      opacity: 0;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+      background-color: #b0f13b;
+    }
+
+    .category-card:hover::before {
+      height: 100%;
+      opacity: 0.05;
+    }
+
+    .category-card:hover .category-icon {
+      transform: scale(1.1);
+    }
+
+    .category-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .category-card h3 {
+      margin: 0 0 12px;
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .category-card p {
+      color: var(--text-light);
+      font-size: 15px;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-section {
+      max-width: 1300px;
+      margin: 100px auto;
+      padding: 0 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border-radius: var(--radius-medium);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .info-card h3 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .info-card p {
+      color: var(--text-light);
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .location-section {
+      max-width: 1300px;
+      margin: 100px auto 120px;
+      padding: 0 20px;
+    }
+
+    .map-and-photo {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .shop-photo,
+    .map {
+      flex: 1;
+      border-radius: var(--radius-medium);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      height: 450px;
+    }
+
+    .shop-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .shop-photo:hover img {
+      transform: scale(1.03);
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .carousel {
+      overflow-x: auto;
+      display: flex;
+      gap: 20px;
+      padding: 15px 0;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+      margin-top: 20px;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-inner {
+      display: flex;
+      gap: 20px;
+      padding: 0 15px;
+    }
+
+    .carousel-item {
+      flex: 0 0 auto;
+      width: 240px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: var(--radius-small);
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .carousel-item:hover {
+      transform: scale(1.08) rotate(2deg);
+      box-shadow: var(--shadow-hover);
+      z-index: 10;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.95);
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 90%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: var(--radius-small);
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 48px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close:hover {
+      color: #ccc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      margin-top: 100px;
+      background: var(--surface);
+      font-size: 15px;
+      border-top-left-radius: var(--radius);
+      border-top-right-radius: var(--radius);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 20px 16px;
+        border-bottom-left-radius: var(--radius-medium);
+        border-bottom-right-radius: var(--radius-medium);
+      }
+      
+      .hero {
+        padding: 80px 16px;
+        border-bottom-left-radius: var(--radius-medium);
+        border-bottom-right-radius: var(--radius-medium);
+      }
+      
+      .hero h1 {
+        font-size: 36px;
+      }
+      
+      .hero p {
+        font-size: 17px;
+      }
+      
+      .search-box {
+        padding: 12px 16px;
+        max-width: 100%;
+      }
+      
+      .btn-main {
+        font-size: 17px;
+        padding: 16px 32px;
+      }
+      
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .map-and-photo {
+        flex-direction: column;
+        height: auto;
+      }
+      
+      .shop-photo,
+      .map {
+        height: 350px;
+      }
+      
+      .carousel-item {
+        width: 200px;
+        height: 140px;
+      }
+      
+      .section-title {
+        font-size: 32px;
+      }
+      
+      .categories,
+      .info-section,
+      .location-section {
+        margin: 80px auto;
+      }
+      
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="static/img/logo/Logo.svg" alt="MixКраски логотип">
+    </div>
+    <nav>
+      <a href="#" class="active">Главная</a>
+      <a href="#categories">Каталог</a>
+      <a href="#all-products">Все товары</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="search-box">
+        <input type="search" id="search" placeholder="Поиск по каталогу...">
+        <button onclick="searchCatalog()">Найти</button>
+      </div>
+      
+      <button class="btn-main" onclick="scrollToCatalog()">Перейти в каталог</button>
+    </div>
+  </section>
+
+  <section class="categories" id="categories">
+    <h2 class="section-title">Категории товаров</h2>
+    <div class="categories-grid">
+      <div class="category-card" onclick="scrollToCatalog()">
+        <div class="category-icon">🎨</div>
+        <h3>Краски</h3>
+        <p>Интерьерные, фасадные, спецсоставы</p>
+      </div>
+      <div class="category-card" onclick="scrollToCatalog()">
+        <div class="category-icon">🖌️</div>
+        <h3>Инструменты</h3>
+        <p>Кисти, валики, шпатели и многое другое</p>
+      </div>
+      <div class="category-card" onclick="scrollToCatalog()">
+        <div class="category-icon">🧱</div>
+        <h3>Отделочные материалы</h3>
+        <p>Грунты, шпатлёвки, герметики</p>
+      </div>
+      <div class="category-card" onclick="scrollToCatalog()">
+        <div class="category-icon">🧴</div>
+        <h3>Лаки и покрытия</h3>
+        <p>Для дерева, металла и фасадов</p>
+      </div>
+      <div class="category-card" onclick="scrollToCatalog()">
+        <div class="category-icon">🔧</div>
+        <h3>Сопутствующие товары</h3>
+        <p>Растворители, перчатки, защита</p>
+      </div>
+      <div class="category-card" onclick="scrollToCatalog()">
+        <div class="category-icon">✨</div>
+        <h3>Декоративные покрытия</h3>
+        <p>Фактурные штукатурки, эффекты</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section" id="all-products">
+    <h2 class="section-title">Контакты</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>📞 Контактные данные</h3>
+        <p>Телефон: +7 (495) 000-00-00<br>Email: info@mixkraski.example<br>Режим работы: Пн–Сб 9:00–18:00</p>
+      </div>
+      <div class="info-card">
+        <h3>📍 Адрес</h3>
+        <p>г. Москва, ул. Примерная, д. 123<br>Ближайшее метро: Примеровская</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="location-section">
+    <h2 class="section-title">Как добраться</h2>
+    <div class="map-and-photo">
+      <div class="shop-photo">
+        <img src="static/img/index/extarior/shop-exterior.jpg" alt="Фасад магазина MixКраски">
+      </div>
+      <div class="map">
+        <iframe src="https://www.google.com/maps?q=55.66246405167772,37.18084857615666&hl=ru&z=15&output=embed" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="carousel" id="interiorCarousel">
+      <div class="carousel-inner">
+        <img src="static/img/index/interior/1.jpg" alt="Интерьер магазина 1" class="carousel-item" onclick="openModal('1.jpg')">
+        <img src="static/img/index/2.jpg" alt="Интерьер магазина 2" class="carousel-item" onclick="openModal('2.jpg')">
+        <img src="static/img/index/3.jpg" alt="Интерьер магазина 3" class="carousel-item" onclick="openModal('3.jpg')">
+        <img src="istatic/img/index/4.jpg" alt="Интерьер магазина 4" class="carousel-item" onclick="openModal('4.jpg')">
+        <img src="static/img/index/5.jpg" alt="Интерьер магазина 5" class="carousel-item" onclick="openModal('5.jpg')">
+        <img src="static/img/index/6.jpg" alt="Интерьер магазина 6" class="carousel-item" onclick="openModal('6.jpg')">
+        <img src="static/img/index/7.jpg" alt="Интерьер магазина 7" class="carousel-item" onclick="openModal('7.jpg')">
+        <img src="static/img/index/8.jpg" alt="Интерьер магазина 8" class="carousel-item" onclick="openModal('8.jpg')">
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" onclick="closeModal()">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <footer>
+    <p>© 2025 MixКраски — Каталог лакокрасочных материалов</p>
+    <p style="margin-top: 8px; font-size: 14px;">Все права защищены</p>
+  </footer>
+
+  <script>
+    function scrollToCatalog() {
+      document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function searchCatalog() {
+      const term = document.getElementById('search').value.trim();
+      if (term) {
+        alert(`Поиск по каталогу: ${term}`);
+        // В реальном проекте здесь будет переход на страницу поиска
+      }
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modalImage');
+      modal.style.display = 'block';
+      modalImg.src = 'img/interior/' + src;
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Улучшенная карусель
+    const carousel = document.getElementById('interiorCarousel');
+    if (carousel) {
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      carousel.style.userSelect = 'none';
+
+      carousel.addEventListener('mousedown', (e) => {
+        isDown = true;
+        startX = e.pageX - carousel.offsetLeft;
+        scrollLeft = carousel.scrollLeft;
+      });
+
+      carousel.addEventListener('mouseleave', () => {
+        isDown = false;
+      });
+
+      carousel.addEventListener('mouseup', () => {
+        isDown = false;
+      });
+
+      carousel.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - carousel.offsetLeft;
+        const walk = (x - startX) * 2;
+        carousel.scrollLeft = scrollLeft - walk;
+      });
+
+      carousel.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const cardWidth = 240 + 20;
+        const scrollAmount = e.deltaY > 0 ? cardWidth : -cardWidth;
+        carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.carousel-item').forEach(img => {
+        img.addEventListener('dragstart', (e) => e.preventDefault());
+      });
+    }
+    
+    // Плавная прокрутка для навигации
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId !== '#') {
+          document.querySelector(targetId).scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
